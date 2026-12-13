@@ -3,42 +3,51 @@ import { useTranslation } from "react-i18next";
 import { Pencil, Trash2 } from "lucide-react";
 import { getProducts, addProduct, updateProduct, deleteProduct } from "../api.js";
 
-// An empty form, used when adding a new product.
-const emptyForm = {
-  name: "",
-  category: "",
-  price: "",
-  stock: "",
-  image: "/images/donate.jpg",
-  description: "",
-};
-
 function Admin() {
   const { t } = useTranslation();
   const [products, setProducts] = useState([]);
-  const [form, setForm] = useState(emptyForm);
-  const [editId, setEditId] = useState(null); // null means "adding", not "editing"
+
+  // One state for each box in the form.
+  const [name, setName] = useState("");
+  const [category, setCategory] = useState("");
+  const [price, setPrice] = useState("");
+  const [stock, setStock] = useState("");
+  const [image, setImage] = useState("/images/donate.jpg");
+  const [description, setDescription] = useState("");
+
+  // null = we are adding a new product. A number = we are editing that product.
+  const [editId, setEditId] = useState(null);
 
   function loadProducts() {
-    getProducts().then((data) => setProducts(data));
+    getProducts().then((data) => {
+      setProducts(data);
+    });
   }
 
   useEffect(() => {
     loadProducts();
   }, []);
 
-  // One function for every input: it uses the input's name to know what to change.
-  function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
+  function emptyForm() {
+    setName("");
+    setCategory("");
+    setPrice("");
+    setStock("");
+    setImage("/images/donate.jpg");
+    setDescription("");
+    setEditId(null);
   }
 
   function handleSubmit(e) {
     e.preventDefault();
 
     const product = {
-      ...form,
-      price: Number(form.price),
-      stock: Number(form.stock),
+      name: name,
+      category: category,
+      price: Number(price),
+      stock: Number(stock),
+      image: image,
+      description: description,
     };
 
     if (editId === null) {
@@ -47,18 +56,18 @@ function Admin() {
       updateProduct(editId, product).then(() => loadProducts());
     }
 
-    setForm(emptyForm);
-    setEditId(null);
+    emptyForm();
   }
 
+  // Put the product in the form so we can change it.
   function startEdit(product) {
+    setName(product.name);
+    setCategory(product.category);
+    setPrice(product.price);
+    setStock(product.stock);
+    setImage(product.image);
+    setDescription(product.description);
     setEditId(product.id);
-    setForm(product);
-  }
-
-  function cancelEdit() {
-    setEditId(null);
-    setForm(emptyForm);
   }
 
   function handleDelete(id) {
@@ -66,58 +75,55 @@ function Admin() {
   }
 
   return (
-    <div className="grid gap-6 md:grid-cols-2">
-      <form onSubmit={handleSubmit} className="bg-white rounded shadow p-6 flex flex-col gap-2">
-        <h1 className="text-2xl font-bold text-[#1f2a5c] mb-2">
-          {editId === null ? t("addProduct") : t("editProduct")}
-        </h1>
+    <div className="details">
+      <form className="box" onSubmit={handleSubmit}>
+        <h1>{editId === null ? t("addProduct") : t("editProduct")}</h1>
 
-        <label>{t("name")}</label>
-        <input name="name" required value={form.name} onChange={handleChange} className="border p-2 rounded" />
+        <p>{t("name")}</p>
+        <input className="field" required value={name} onChange={(e) => setName(e.target.value)} />
 
-        <label>{t("category")}</label>
-        <input name="category" required value={form.category} onChange={handleChange} className="border p-2 rounded" />
+        <p>{t("category")}</p>
+        <input className="field" required value={category} onChange={(e) => setCategory(e.target.value)} />
 
-        <label>{t("price")}</label>
-        <input name="price" type="number" min="0" required value={form.price} onChange={handleChange} className="border p-2 rounded" />
+        <p>{t("price")}</p>
+        <input className="field" type="number" required value={price} onChange={(e) => setPrice(e.target.value)} />
 
-        <label>{t("stock")}</label>
-        <input name="stock" type="number" min="0" required value={form.stock} onChange={handleChange} className="border p-2 rounded" />
+        <p>{t("stock")}</p>
+        <input className="field" type="number" required value={stock} onChange={(e) => setStock(e.target.value)} />
 
-        <label>{t("image")}</label>
-        <input name="image" value={form.image} onChange={handleChange} className="border p-2 rounded" />
+        <p>{t("image")}</p>
+        <input className="field" value={image} onChange={(e) => setImage(e.target.value)} />
 
-        <label>{t("description")}</label>
-        <textarea name="description" rows="3" value={form.description} onChange={handleChange} className="border p-2 rounded"></textarea>
+        <p>{t("description")}</p>
+        <textarea className="field" rows="3" value={description} onChange={(e) => setDescription(e.target.value)}></textarea>
 
-        <div className="flex gap-2 mt-2">
-          <button type="submit" className="flex-1 bg-[#1f2a5c] text-white py-2 rounded">
-            {t("save")}
+        <br />
+        <button type="submit" className="button">
+          {t("save")}
+        </button>{" "}
+        {editId !== null && (
+          <button type="button" className="white-button" onClick={emptyForm}>
+            {t("cancel")}
           </button>
-          {editId !== null && (
-            <button type="button" onClick={cancelEdit} className="flex-1 border py-2 rounded">
-              {t("cancel")}
-            </button>
-          )}
-        </div>
+        )}
       </form>
 
-      <div className="bg-white rounded shadow p-6">
-        <h2 className="text-2xl font-bold text-[#1f2a5c] mb-4">{t("products")}</h2>
+      <div className="box">
+        <h2>{t("products")}</h2>
 
         {products.map((product) => (
-          <div key={product.id} className="flex items-center gap-3 border-b py-2">
-            <img src={product.image} alt="" className="w-12 h-12 object-cover rounded" />
-            <div className="flex-1">
-              <p className="font-bold">{product.name}</p>
-              <p className="text-sm text-gray-500">
+          <div className="admin-item" key={product.id}>
+            <img src={product.image} alt={product.name} />
+            <div className="admin-name">
+              <b>{product.name}</b>
+              <p className="category">
                 {product.price} TL - {t("stock")}: {product.stock}
               </p>
             </div>
-            <button onClick={() => startEdit(product)} aria-label={t("edit")} className="text-[#1f2a5c]">
-              <Pencil size={18} />
+            <button className="red-button" title={t("edit")} onClick={() => startEdit(product)}>
+              <Pencil size={18} color="#1f2a5c" />
             </button>
-            <button onClick={() => handleDelete(product.id)} aria-label={t("delete")} className="text-red-600">
+            <button className="red-button" title={t("delete")} onClick={() => handleDelete(product.id)}>
               <Trash2 size={18} />
             </button>
           </div>

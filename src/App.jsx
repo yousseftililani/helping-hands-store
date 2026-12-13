@@ -11,10 +11,10 @@ import NotFound from "./pages/NotFound.jsx";
 
 function App() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div>
       <Header />
 
-      <main className="flex-1 w-11/12 max-w-5xl mx-auto py-6">
+      <div className="main">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
@@ -24,7 +24,7 @@ function App() {
           <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </main>
+      </div>
 
       <Footer />
     </div>

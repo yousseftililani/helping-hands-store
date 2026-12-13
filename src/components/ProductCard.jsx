@@ -1,39 +1,29 @@
+import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { useCart } from "../context/CartContext.jsx";
+import { CartContext } from "../context/CartContext.jsx";
 
-// One product box. It gets the product from its parent as a prop.
-function ProductCard({ product }) {
+// One product box. The product comes from the parent as a prop.
+function ProductCard(props) {
   const { t } = useTranslation();
-  const { addToCart } = useCart();
+  const { addToCart } = useContext(CartContext);
+  const product = props.product;
 
   return (
-    <div className="bg-white rounded shadow overflow-hidden flex flex-col">
-      <img
-        src={product.image}
-        alt={product.name}
-        className="w-full h-44 object-cover"
-      />
+    <div className="card">
+      <img src={product.image} alt={product.name} />
 
-      <div className="p-4 flex flex-col gap-2 flex-1">
-        <p className="text-sm text-gray-500">{product.category}</p>
-        <h3 className="text-lg font-bold text-[#1f2a5c]">{product.name}</h3>
-        <p className="font-bold">{product.price} TL</p>
+      <div className="card-text">
+        <p className="category">{product.category}</p>
+        <h3>{product.name}</h3>
+        <p className="price">{product.price} TL</p>
 
-        <div className="mt-auto flex gap-2">
-          <button
-            onClick={() => addToCart(product)}
-            className="flex-1 bg-[#1f2a5c] text-white py-2 rounded"
-          >
-            {t("addToCart")}
-          </button>
-          <Link
-            to={"/products/" + product.id}
-            className="flex-1 text-center border border-[#1f2a5c] text-[#1f2a5c] py-2 rounded"
-          >
-            {t("details")}
-          </Link>
-        </div>
+        <button className="button" onClick={() => addToCart(product)}>
+          {t("addToCart")}
+        </button>{" "}
+        <Link to={"/products/" + product.id} className="white-button">
+          {t("details")}
+        </Link>
       </div>
     </div>
   );

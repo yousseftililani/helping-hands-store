@@ -1,18 +1,12 @@
+import { useContext, useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { useEffect } from "react";
 import { ShoppingCart, HandHeart } from "lucide-react";
-import { useCart } from "../context/CartContext.jsx";
+import { CartContext } from "../context/CartContext.jsx";
 
 function Header() {
   const { t, i18n } = useTranslation();
-  const { count } = useCart();
-
-  // When the language changes, turn the page right-to-left for Arabic.
-  useEffect(() => {
-    document.documentElement.lang = i18n.language;
-    document.documentElement.dir = i18n.language === "ar" ? "rtl" : "ltr";
-  }, [i18n.language]);
+  const { count } = useContext(CartContext);
 
   function changeLanguage() {
     if (i18n.language === "en") {
@@ -22,42 +16,34 @@ function Header() {
     }
   }
 
-  // The active link gets a white background.
-  function linkStyle({ isActive }) {
-    if (isActive) {
-      return "px-3 py-1 rounded bg-white text-[#1f2a5c] font-bold";
+  // When the language changes, Arabic goes from right to left.
+  useEffect(() => {
+    if (i18n.language === "ar") {
+      document.documentElement.dir = "rtl";
+    } else {
+      document.documentElement.dir = "ltr";
     }
-    return "px-3 py-1 rounded text-white font-bold hover:bg-white/20";
-  }
+  }, [i18n.language]);
 
   return (
-    <header className="bg-[#1f2a5c] text-white">
-      <div className="w-11/12 max-w-5xl mx-auto py-3 flex flex-wrap items-center justify-between gap-3">
-        <NavLink to="/" className="flex items-center gap-2 text-xl font-bold">
-          <HandHeart size={28} />
-          {t("shopName")}
+    <header>
+      <NavLink to="/" className="logo">
+        <HandHeart size={24} /> {t("shopName")}
+      </NavLink>
+
+      <nav>
+        <NavLink to="/">{t("home")}</NavLink>
+        <NavLink to="/products">{t("products")}</NavLink>
+        <NavLink to="/contact">{t("contact")}</NavLink>
+        <NavLink to="/admin">{t("admin")}</NavLink>
+        <NavLink to="/cart">
+          <ShoppingCart size={16} /> {t("cart")} ({count})
         </NavLink>
 
-        <nav className="flex flex-wrap items-center gap-1">
-          <NavLink to="/" end className={linkStyle}>{t("home")}</NavLink>
-          <NavLink to="/products" className={linkStyle}>{t("products")}</NavLink>
-          <NavLink to="/contact" className={linkStyle}>{t("contact")}</NavLink>
-          <NavLink to="/admin" className={linkStyle}>{t("admin")}</NavLink>
-          <NavLink to="/cart" className={linkStyle}>
-            <span className="flex items-center gap-1">
-              <ShoppingCart size={18} />
-              {t("cart")} ({count})
-            </span>
-          </NavLink>
-
-          <button
-            onClick={changeLanguage}
-            className="ms-2 px-3 py-1 rounded border border-white"
-          >
-            {i18n.language === "en" ? "العربية" : "English"}
-          </button>
-        </nav>
-      </div>
+        <button className="language-button" onClick={changeLanguage}>
+          {t("otherLanguage")}
+        </button>
+      </nav>
     </header>
   );
 }

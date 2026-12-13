@@ -11,6 +11,7 @@ function Contact() {
 
   function handleSubmit(e) {
     e.preventDefault(); // stop the page from reloading
+
     sendMessage({ name: name, email: email, message: message }).then(() => {
       setSent(true);
       setName("");
@@ -20,40 +21,23 @@ function Contact() {
   }
 
   return (
-    <div className="bg-white rounded shadow p-6 max-w-lg mx-auto">
-      <h1 className="text-2xl font-bold text-[#1f2a5c] mb-4">{t("contact")}</h1>
+    <div className="box">
+      <h1>{t("contact")}</h1>
 
-      {sent && <p className="text-green-700 mb-4">{t("messageSent")}</p>}
+      {sent && <p className="green">{t("messageSent")}</p>}
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-        <label>{t("name")}</label>
-        <input
-          type="text"
-          required
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          className="border p-2 rounded"
-        />
+      <form onSubmit={handleSubmit}>
+        <p>{t("name")}</p>
+        <input type="text" className="field" required value={name} onChange={(e) => setName(e.target.value)} />
 
-        <label>{t("email")}</label>
-        <input
-          type="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="border p-2 rounded"
-        />
+        <p>{t("email")}</p>
+        <input type="email" className="field" required value={email} onChange={(e) => setEmail(e.target.value)} />
 
-        <label>{t("message")}</label>
-        <textarea
-          rows="4"
-          required
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          className="border p-2 rounded"
-        ></textarea>
+        <p>{t("message")}</p>
+        <textarea rows="4" className="field" required value={message} onChange={(e) => setMessage(e.target.value)}></textarea>
 
-        <button type="submit" className="bg-[#1f2a5c] text-white py-2 rounded">
+        <br />
+        <button type="submit" className="button">
           {t("send")}
         </button>
       </form>

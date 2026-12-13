@@ -1,49 +1,59 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useState, useEffect } from "react";
 
-// The cart is shared by many pages, so we keep it in a context.
-const CartContext = createContext();
+// The cart is used by many pages, so we keep it in a context.
+export const CartContext = createContext();
 
-// Read the saved cart from the browser, or start with an empty one.
-function loadCart() {
-  const saved = localStorage.getItem("cart");
-  if (saved) {
-    return JSON.parse(saved);
-  }
-  return [];
+// Get the saved cart from the browser. If there is none, start with an empty list.
+let savedCart = [];
+if (localStorage.getItem("cart")) {
+  savedCart = JSON.parse(localStorage.getItem("cart"));
 }
 
-export function CartProvider({ children }) {
-  const [cart, setCart] = useState(loadCart);
+export function CartProvider(props) {
+  const [cart, setCart] = useState(savedCart);
 
-  // Every time the cart changes, save it, so a page refresh does not empty it.
+  // Save the cart every time it changes, so a page refresh does not empty it.
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
 
   function addToCart(product) {
-    const found = cart.find((item) => item.id === product.id);
+    const newCart = [];
+    let found = false;
 
-    if (found) {
-      // already in the cart: add 1 to the quantity
-      setCart(
-        cart.map((item) =>
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
-        )
-      );
-    } else {
-      // new item: add it with quantity 1
-      setCart([...cart, { ...product, quantity: 1 }]);
+    for (const item of cart) {
+      if (item.id === product.id) {
+        // this product is already in the cart: add 1 to the quantity
+        newCart.push({ id: item.id, name: item.name, price: item.price, quantity: item.quantity + 1 });
+        found = true;
+      } else {
+        newCart.push(item);
+      }
     }
+
+    // this product is not in the cart yet: add it with quantity 1
+    if (found === false) {
+      newCart.push({ id: product.id, name: product.name, price: product.price, quantity: 1 });
+    }
+
+    setCart(newCart);
   }
 
   function removeFromCart(id) {
-    setCart(cart.filter((item) => item.id !== id));
+    const newCart = [];
+    for (const item of cart) {
+      if (item.id !== id) {
+        newCart.push(item);
+      }
+    }
+    setCart(newCart);
   }
 
   function clearCart() {
     setCart([]);
   }
 
+  // Work out the total price and the number of items.
   let total = 0;
   let count = 0;
   for (const item of cart) {
@@ -52,15 +62,8 @@ export function CartProvider({ children }) {
   }
 
   return (
-    <CartContext.Provider
-      value={{ cart, addToCart, removeFromCart, clearCart, total, count }}
-    >
-      {children}
+    <CartContext.Provider value={{ cart, addToCart, removeFromCart, clearCart, total, count }}>
+      {props.children}
     </CartContext.Provider>
   );
-}
-
-// A small helper so pages can write: const { cart } = useCart();
-export function useCart() {
-  return useContext(CartContext);
 }

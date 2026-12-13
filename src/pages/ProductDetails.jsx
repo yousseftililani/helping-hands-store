@@ -1,45 +1,43 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { useCart } from "../context/CartContext.jsx";
+import { CartContext } from "../context/CartContext.jsx";
 import { getProduct } from "../api.js";
 
 function ProductDetails() {
   const { t } = useTranslation();
-  const { id } = useParams(); // the id from the address, e.g. /products/3
-  const { addToCart } = useCart();
+  const { addToCart } = useContext(CartContext);
+  const { id } = useParams(); // the id in the address, for example /products/3
   const [product, setProduct] = useState(null);
 
-  // Load this product again every time the id changes.
+  // Get this product. Run again if the id changes.
   useEffect(() => {
-    getProduct(id).then((data) => setProduct(data));
+    getProduct(id).then((data) => {
+      setProduct(data);
+    });
   }, [id]);
 
+  // The product is not here yet.
   if (product === null) {
     return <p>{t("loading")}</p>;
   }
 
   return (
     <div>
-      <Link to="/products" className="text-[#1f2a5c] underline">
-        {t("back")}
-      </Link>
+      <Link to="/products">{t("back")}</Link>
 
-      <div className="bg-white rounded shadow mt-4 grid md:grid-cols-2">
-        <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+      <div className="box details">
+        <img src={product.image} alt={product.name} />
 
-        <div className="p-6 flex flex-col gap-3">
-          <p className="text-gray-500">{product.category}</p>
-          <h1 className="text-3xl font-bold text-[#1f2a5c]">{product.name}</h1>
+        <div>
+          <p className="category">{product.category}</p>
+          <h1>{product.name}</h1>
           <p>{product.description}</p>
-          <p className="text-2xl font-bold">{product.price} TL</p>
-          <p className="text-green-700">
+          <h2>{product.price} TL</h2>
+          <p className="green">
             {t("inStock")}: {product.stock}
           </p>
-          <button
-            onClick={() => addToCart(product)}
-            className="bg-[#1f2a5c] text-white py-3 rounded"
-          >
+          <button className="button" onClick={() => addToCart(product)}>
             {t("addToCart")}
           </button>
         </div>
