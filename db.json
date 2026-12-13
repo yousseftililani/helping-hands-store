@@ -1,0 +1,11 @@
+{
+  "products": [
+    { "id": "1", "name": "Winter Coat", "category": "Clothes", "price": 450, "stock": 12, "image": "/images/winter.jpg", "description": "A warm coat for a child. All money goes to the Winter Clothes Drive." },
+    { "id": "2", "name": "School Book Set", "category": "Books", "price": 150, "stock": 30, "image": "/images/books.jpg", "description": "Five school books for one child." },
+    { "id": "3", "name": "Family Food Pack", "category": "Food", "price": 500, "stock": 20, "image": "/images/food.jpg", "description": "Food for one family for one month." },
+    { "id": "4", "name": "Gift Box", "category": "Gifts", "price": 250, "stock": 15, "image": "/images/donate.jpg", "description": "A gift box with snacks and a card." },
+    { "id": "5", "name": "Clean Water Share", "category": "Water", "price": 300, "stock": 50, "image": "/images/water.jpg", "description": "Helps build a water well in a village." },
+    { "id": "6", "name": "Helping Hands T-Shirt", "category": "Clothes", "price": 200, "stock": 25, "image": "/images/hands.jpg", "description": "A cotton t-shirt with our logo." }
+  ],
+  "messages": []
+}
