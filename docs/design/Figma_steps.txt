@@ -1,0 +1,19 @@
+How to rebuild the 5 design frames in Figma (about 30-40 minutes)
+
+1. Sign in at figma.com, click "+ New design file", rename it "Helping Hands Shop".
+2. Press F (Frame tool) and choose Desktop (1440 x 1024), or draw a 1200 x 800 frame.
+   Name it "Home". Make 4 more: "Products", "Product details", "Cart", "Admin".
+3. Set the frame fill to #EEF1F6 (light grey-blue).
+4. Header: rectangle the full width, 64 high, fill #1F2A5C (navy).
+   Text "Helping Hands Shop" in white, Arial Bold 24. Links Home, Products, Contact, Admin, Cart (2) in white Arial 17.
+   A small "AR" button with a white border on the right (the language button).
+5. Footer: navy rectangle at the bottom, white text "© Helping Hands Foundation".
+6. Product card: white rectangle 340 x 300, corner radius 10, light shadow.
+   Grey rectangle for the photo, category in small grey capitals, name in bold, price in navy,
+   two buttons: "Add to Cart" (navy) and "Details" (light grey).
+   Select the card and press Ctrl/Cmd+Alt+K to make it a Component, then copy it (Alt-drag).
+7. Copy the header, footer and cards into every frame and build each page like the pictures
+   in this folder (design_home.png ... design_admin.png). Green #2E8B57 for Checkout / Save,
+   red #C0392B for Delete / Remove.
+8. Click Share > Copy link, and paste the link into the report in section 10.
+9. Take a screenshot of each frame (or select the frame > Export > PNG) for the report.

@@ -1,4 +1,4 @@
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ShoppingCart, HandHeart } from "lucide-react";
@@ -7,6 +7,8 @@ import { CartContext } from "../context/CartContext.jsx";
 function Header() {
   const { t, i18n } = useTranslation();
   const { count } = useContext(CartContext);
+  // Remember the mode after a page refresh, like the cart does.
+  const [dark, setDark] = useState(localStorage.getItem("dark") === "yes");
 
   function changeLanguage() {
     if (i18n.language === "en") {
@@ -25,6 +27,17 @@ function Header() {
     }
   }, [i18n.language]);
 
+  // Dark mode: add or remove the class "dark" on the body.
+  useEffect(() => {
+    if (dark) {
+      document.body.classList.add("dark");
+      localStorage.setItem("dark", "yes");
+    } else {
+      document.body.classList.remove("dark");
+      localStorage.setItem("dark", "no");
+    }
+  }, [dark]);
+
   return (
     <header>
       <NavLink to="/" className="logo">
@@ -42,6 +55,10 @@ function Header() {
 
         <button className="language-button" onClick={changeLanguage}>
           {t("otherLanguage")}
+        </button>
+
+        <button className="language-button" onClick={() => setDark(!dark)}>
+          {dark ? t("lightMode") : t("darkMode")}
         </button>
       </nav>
     </header>

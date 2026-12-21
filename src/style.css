@@ -248,3 +248,54 @@ td {
 a {
   color: #1f2a5c;
 }
+
+/* ---------- dark mode (the Header adds the class "dark" to the body) ---------- */
+body.dark {
+  background-color: #12161f;
+  color: #e6e6e6;
+}
+
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark a {
+  color: #9db4ff;
+}
+
+body.dark header,
+body.dark footer,
+body.dark .language-button {
+  background-color: #0b0e16;
+}
+
+body.dark nav a,
+body.dark .logo {
+  color: white;
+}
+
+body.dark .card,
+body.dark .box,
+body.dark .category-button,
+body.dark .red-button,
+body.dark .field {
+  background-color: #1e2533;
+  color: #e6e6e6;
+}
+
+body.dark .category {
+  color: #aaaaaa;
+}
+
+body.dark nav a.active,
+body.dark .category-button.selected {
+  background-color: #9db4ff;
+  color: #0b0e16;
+}
+
+body.dark .button {
+  color: white;
+}
+
+body.dark .white-button {
+  color: #1f2a5c;
+}
