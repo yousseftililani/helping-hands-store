@@ -1,0 +1,5 @@
+Figma file: Helping Hands Shop
+https://www.figma.com/design/o9LCeP1uS6GRcQ8gjKDyao/Helping-Hands-Shop
+
+Frames (1200 x 800): Home, Products, Product details, Cart, Admin
+Component: Product card (used 9 times)
